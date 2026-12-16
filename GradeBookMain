@@ -1,0 +1,70 @@
+package javaPack;
+
+import java.util.Scanner;
+
+public class GradebookApp {
+
+	public static void main(String[] args) {
+		Scanner allinput = new Scanner(System.in);
+
+		System.out.println("=== CLASSROOM GRADEBOOK MANAGER ===");
+		System.out.print("How many students are in this class? ");
+		int count = allinput.nextInt();
+		allinput.nextLine(); // Clear input buffer
+
+		// Create the array of StudentGrade objects
+		StudentGrade[] roster = new StudentGrade[count];
+
+		// Loop to collect each student's info
+		for (int i = 0; i < count; i++) {
+			System.out.println("\nEntering record for Student #" + (i + 1) + ":");
+
+			System.out.print("Full Name: ");
+			String name = allinput.nextLine();
+
+			System.out.print("Student ID: ");
+			int id = allinput.nextInt();
+
+			System.out.print("Exam Score (0-100): ");
+			double examScore = allinput.nextDouble();
+			allinput.nextLine(); // Clear input buffer before next student's name
+
+			// Create object and store in array
+			roster[i] = new StudentGrade(name, id, examScore);
+		}
+
+		// Print Full Roster
+		System.out.println("\nFINAL EXAM ROSTER");
+		for (int i = 0; i < roster.length; i++) {
+			roster[i].printReportRow();
+		}
+
+		// Calculate Summary Statistics
+		double totalScore = 0;
+		double highestScore = roster[0].getScore();
+		String topStudent = roster[0].getStudentName();
+		int passingCount = 0;
+
+		for (int i = 0; i < roster.length; i++) {
+			double currentScore = roster[i].getScore();
+			totalScore = totalScore + currentScore;
+
+			if (currentScore > highestScore) {
+				highestScore = currentScore;
+				topStudent = roster[i].getStudentName();
+			}
+
+			if (currentScore >= 60.0) {
+				passingCount++;
+			}
+		}
+
+		double classAverage = totalScore / roster.length;
+
+		// Print Class Summary
+		System.out.println("\nCLASS SUMMARY");
+		System.out.println("Class Average: " + classAverage + "%");
+		System.out.println("Top Performer: " + topStudent + " (" + highestScore + "%)");
+		System.out.println("Passing Rate: " + passingCount + " of " + roster.length + " students passed");
+	}
+}
