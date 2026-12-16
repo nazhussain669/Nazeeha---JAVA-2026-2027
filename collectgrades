@@ -1,0 +1,36 @@
+package javaPack;
+
+import java.util.Scanner;
+
+public class CollectGrades 
+{
+	Scanner allinput = new Scanner(System.in);
+	
+	public CollectGrades()
+	{
+		AllInfo();
+	}
+	
+	public void AllInfo()
+	{
+		System.out.print("How many students are in this class? ");
+		int count = allinput.nextInt();
+
+		StudentGrade[] roster = new StudentGrade[count];
+		
+		for (int i = 0; i < count; i++)
+		{
+			 System.out.println("Entering record for student " + (i+1));
+			 
+			 System.out.print("Full Name: ");
+			 String name = allinput.nextLine();
+			 
+			 System.out.print("Student ID: ");
+			 int id = allinput.nextInt();
+			 
+			 System.out.print("Exam Score (0-100): ");
+			 double score = allinput.nextDouble();
+			 
+		 }
+	}
+}
