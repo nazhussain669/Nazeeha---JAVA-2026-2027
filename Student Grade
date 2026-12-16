@@ -1,0 +1,45 @@
+package javaPack;
+
+public class StudentGrade {
+
+	// Private instance fields (like Person and BankAccount tutorials)
+	private String studentName;
+	private int studentId;
+	private double score;
+
+	// Parameterized constructor using 'this'
+	public StudentGrade(String studentName, int studentId, double score) {
+		this.studentName = studentName;
+		this.studentId = studentId;
+		this.score = score;
+	}
+
+	// Method to determine the letter grade using if / else if / else
+	public char getLetterGrade() {
+		if (this.score >= 90.0) {
+			return 'A';
+		} else if (this.score >= 80.0) {
+			return 'B';
+		} else if (this.score >= 70.0) {
+			return 'C';
+		} else if (this.score >= 60.0) {
+			return 'D';
+		} else {
+			return 'F';
+		}
+	}
+
+	// Method to display formatted student row (like displayInfo in Book)
+	public void printReportRow() {
+		System.out.println("ID: " + this.studentId + " | " + this.studentName + " | Score: " + this.score + "% (" + getLetterGrade() + ")");
+	}
+
+	// Accessor (getter) methods (like BankAccount tutorial)
+	public double getScore() {
+		return this.score;
+	}
+
+	public String getStudentName() {
+		return this.studentName;
+	}
+}
