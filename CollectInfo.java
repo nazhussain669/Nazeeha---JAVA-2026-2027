@@ -4,31 +4,37 @@ import java.util.Scanner;
 
 public class CollectInfo 
 {
-	static Scanner allinfo = new Scanner(System.in);
-	
+	Scanner allinput = new Scanner(System.in);
 	public CollectInfo()
 	{
-		AskInfo();
+		System.out.print("Which grade level, enter 9, 10, 11, 12: ");
+		int whichgrade = allinput.nextInt();
+		
+		DetermineGrade(whichgrade);
 	}
 	
-	public void AskInfo()
+	public void DetermineGrade(int grdlevel)
 	{
-		float totalgrades = 0;
-		float finalgrade = 0;
-		
-		System.out.print("How many grades would you like to average?");
-		int numgrades = allinfo.nextInt();
-		int gradenum = numgrades;
-		
-		while(numgrades > 0)
+		String level = "";
+		switch(grdlevel)
 		{
-			System.out.print("Enter grade: ");
-			float entergrade = allinfo.nextFloat();
-			totalgrades = totalgrades + entergrade;
-			numgrades = numgrades - 1;
+		case 9:
+			level = "Freshman";
+			break;
+		case 10:
+			level = "Sophomore";
+			break;
+		case 11:
+			level = "Junior";
+			break;
+		case 12:
+			level = "Senior";
+			break;
+		default:
+			level = "N/A";
+			break;
 		}
 		
-		finalgrade = totalgrades / gradenum;
-		System.out.print("Average = " + finalgrade);
+		DisplayInfo dispinfo = new DisplayInfo(level);
 	}
 }
