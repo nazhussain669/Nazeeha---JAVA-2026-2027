@@ -1,0 +1,79 @@
+package javaPack;
+
+public class StudentGrade {
+
+	private String studentName;
+	private int studentId;
+	private double score;
+
+	public StudentGrade() {
+		runGradebook();
+	}
+
+	public StudentGrade(String studentName, int studentId, double score) {
+		this.studentName = studentName;
+		this.studentId = studentId;
+		this.score = score;
+	}
+
+	public char getLetterGrade() {
+		if (this.score >= 90.0) {
+			return 'A';
+		} else if (this.score >= 80.0) {
+			return 'B';
+		} else if (this.score >= 70.0) {
+			return 'C';
+		} else if (this.score >= 60.0) {
+			return 'D';
+		} else {
+			return 'F';
+		}
+	}
+
+	public void printReportRow() {
+		System.out.println("ID: " + this.studentId + " | " + this.studentName + " | Score: " + this.score + "% (" + getLetterGrade() + ")");
+	}
+
+	public double getScore() {
+		return this.score;
+	}
+
+	public String getStudentName() {
+		return this.studentName;
+	}
+
+	public void runGradebook() {
+		StudentGrade[] roster = {
+			new StudentGrade("Maya Lin", 1042, 93.5),
+			new StudentGrade("Devon Brooks", 1087, 78.0),
+			new StudentGrade("Priya Nair", 1091, 86.5)
+		};
+
+		System.out.println("=== FINAL EXAM ROSTER ===");
+		double total = 0;
+		double topScore = roster[0].getScore();
+		String topName = roster[0].getStudentName();
+		int passed = 0;
+
+		for (int i = 0; i < roster.length; i++) {
+			roster[i].printReportRow();
+			double s = roster[i].getScore();
+			total = total + s;
+
+			if (s > topScore) {
+				topScore = s;
+				topName = roster[i].getStudentName();
+			}
+			if (s >= 60.0) {
+				passed++;
+			}
+		}
+
+		double average = total / roster.length;
+
+		System.out.println("\n=== CLASS SUMMARY ===");
+		System.out.println("Class Average: " + average + "%");
+		System.out.println("Top Performer: " + topName + " (" + topScore + "%)");
+		System.out.println("Passing Rate: " + passed + " of " + roster.length + " students passed");
+	}
+}
